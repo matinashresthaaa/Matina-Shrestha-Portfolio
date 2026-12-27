@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Matina Shree Shrestha’s portfolio. Explore software projects, technical skills, and Computer Science education at UT Arlington."
+  >
+  <title>Matina Shree Shrestha · Portfolio</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+    :root {
+      --background: #edf2f3;
+      --ink: #243746;
+      --muted: #52636f;
+      --line: #c8d5d8;
+      --surface: #e4edef;
+      --accent: #326b71;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 1rem/1.7 "DM Sans", system-ui, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 10;
+      padding: 8px 14px;
+      background: white;
+      transform: translateY(-150%);
+    }
+
+    .skip:focus {
+      transform: none;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      min-height: 88px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .brand span {
+      margin-right: 3px;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .nav-contact {
+      padding: 5px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 180px;
+      align-items: center;
+      gap: 28px;
+      padding: 52px;
+      margin-block: 42px 24px;
+      background: #dce9ec;
+      border: 1px solid #bdcfd4;
+      border-radius: 30px;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6vw, 4.9rem);
+      line-height: 1.06;
+      letter-spacing: -0.065em;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+    }
+
+    h4 {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .intro {
+      max-width: 570px;
+      margin: 25px 0 28px;
+      font-size: 1.125rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: white;
+    }
+
+    .primary:hover {
+      background: #35616a;
+      text-decoration: none;
+    }
+
+    .secondary {
+      background: #f2f7f7;
+    }
+
+    .secondary:hover {
+      background: var(--surface);
+      text-decoration: none;
+    }
+
+    .hero-detail {
+      margin: 21px 0 0;
+      font-size: 0.875rem;
+    }
+
+    .hero-keepsake {
+      position: relative;
+      width: 180px;
+      height: 224px;
+    }
+
+    .initials {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 160px;
+      height: 180px;
+      margin: 25px 0 0 8px;
+      border: 1px solid #8ba8b3;
+      border-radius: 22px;
+      background: #abc9d2;
+      color: #294e5c;
+      font: 600 4.8rem "Bricolage Grotesque", sans-serif;
+      letter-spacing: -0.09em;
+      transform: rotate(-5deg);
+      box-shadow: 7px 7px 0 #8fadb8;
+    }
+
+    .initials::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f8fbfc;
+      box-shadow: 13px 0 #f8fbfc, 26px 0 #f8fbfc;
+    }
+
+    .initials::after {
+      content: "";
+      position: absolute;
+      top: 40px;
+      right: 0;
+      left: 0;
+      height: 1px;
+      background: #8ba8b3;
+    }
+
+    .initials span {
+      position: absolute;
+      right: 19px;
+      bottom: 15px;
+      color: #ffe4a1;
+      font-size: 1.65rem;
+    }
+
+    .keepsake-spark {
+      position: absolute;
+      top: 0;
+      right: 1px;
+      color: #567c87;
+      font-size: 2.3rem;
+    }
+
+    .keepsake-dot {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #d5ad62;
+    }
+
+    .section {
+      padding-block: 42px;
+      scroll-margin-top: 24px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #eaf1f7;
+      box-shadow: 0 5px 0 #cbd9dc;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:nth-child(2) {
+      background: #eaf0e6;
+    }
+
+    .card:nth-child(3) {
+      background: #f4eddf;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 9px 0 #cbd9dc;
+    }
+
+    .card-body {
+      padding: 26px;
+    }
+
+    .card .eyebrow {
+      margin-bottom: 10px;
+      font-size: 0.875rem;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+    }
+
+    .card h4 {
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 0.9375rem;
+    }
+
+    .project-features {
+      margin: 10px 0 23px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .project-features li + li {
+      margin-top: 7px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 21px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 3px 9px;
+      border: 1px solid #cbd9dc;
+      border-radius: 999px;
+      background: #f7faf9;
+      color: #3d5c64;
+      font-size: 0.875rem;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 64px;
+    }
+
+    .about h2 {
+      margin-bottom: 24px;
+    }
+
+    .education {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #e4ece7;
+    }
+
+    .education > h3 {
+      margin-bottom: 23px;
+    }
+
+    .education-entry + .education-entry {
+      padding-top: 20px;
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .education-entry h4 {
+      margin-bottom: 6px;
+    }
+
+    .education-entry p {
+      margin-bottom: 6px;
+      font-size: 0.9375rem;
+    }
+
+    .graduation strong {
+      font-weight: 500;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 28px;
+      row-gap: 30px;
+      margin-top: 28px;
+    }
+
+    .skill-group {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .skill-group h3 {
+      font-size: 1rem;
+    }
+
+    .skill-group .tags {
+      margin-top: 13px;
+    }
+
+    .contact {
+      padding: 32px;
+      border: 1px solid #bdcfd4;
+      border-radius: 26px;
+      background: #dce9ec;
+    }
+
+    .contact h2 {
+      margin-bottom: 16px;
+    }
+
+    .contact-emails {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+      margin-top: 25px;
+    }
+
+    .contact-emails a {
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+    }
+
+    .contact-emails span {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .contact-emails strong {
+      font-size: 1rem;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 25px;
+      margin-top: 26px;
+      font-size: 0.9375rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 25px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 900px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about {
+        gap: 30px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        width: calc(100% - 40px);
+      }
+
+      .top {
+        flex-wrap: wrap;
+        gap: 14px;
+        padding-block: 20px;
+      }
+
+      nav {
+        width: 100%;
+        gap: 23px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 30px 24px;
+        margin-block: 25px 8px;
+      }
+
+      .hero-keepsake {
+        display: none;
+      }
+
+      .section {
+        padding-block: 30px;
+      }
+
+      .about,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .education,
+      .card-body {
+        padding: 24px;
+      }
+
+      .footer {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .card {
+        transition: none;
+      }
+
+      .card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap top">
+    <a class="brand" href="#main">
+      <span aria-hidden="true">✦</span> matina.
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-contact" href="#contact">Say hello</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="name">
+      <div>
+        <p class="eyebrow">Computer Science · UT Arlington</p>
+
+        <h1 id="name">
+          Hi, I’m Matina<br>
+          <span>Shree Shrestha.</span>
+        </h1>
+
+        <p class="intro">
+          I’m a Computer Science student at UT Arlington. I enjoy building
+          web and Android applications using Java, Python, and AI APIs.
+        </p>
+
+        <div class="actions">
+          <a class="button primary" href="#projects">
+            Explore my projects
+          </a>
+
+          <a
+            class="button secondary"
+            href="https://matina-shree-portfolio.fantasticbulb3.chatgpt.site/Matina-Shrestha-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View résumé (PDF)
+          </a>
+        </div>
+
+        <p class="hero-detail">
+          B.S. Computer Science · Expected May 2028
+        </p>
+      </div>
+
+      <div class="hero-keepsake" aria-hidden="true">
+        <span class="keepsake-spark">✧</span>
+        <div class="initials">
+          ms
+          <span>✦</span>
+        </div>
+        <span class="keepsake-dot"></span>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects">
+      <h2>Selected projects.</h2>
+
+      <div class="project-grid">
+        <article class="card" aria-labelledby="travel-title">
+          <div class="card-body">
+            <p class="eyebrow">
+              Travel agency website · December 2026
+            </p>
+
+            <h3 id="travel-title">Travel-App</h3>
+
+            <p>
+              I built a travel agency website that brings destination
+              discovery, saved favorites, and travel questions into one
+              place. Visitors can search for destinations, keep track of
+              places they like, and ask a Gemini-powered chatbot for
+              travel assistance.
+            </p>
+
+            <h4>What it does</h4>
+            <ul class="project-features">
+              <li>Supports destination search and saved favorites.</li>
+              <li>Includes a Gemini-powered travel chatbot.</li>
+              <li>
+                Provides registration, login, and customer inquiries
+                backed by MongoDB.
+              </li>
+            </ul>
+
+            <h4>My contribution</h4>
+            <p>
+              I built the website with JavaScript and developed its
+              Node.js server. I connected registration, login, and
+              customer inquiries to MongoDB, and added account
+              protections using salted password hashes and HttpOnly
+              session cookies. I also rate-limited API requests.
+            </p>
+
+            <ul class="tags" aria-label="Travel-App technologies">
+              <li>JavaScript</li>
+              <li>Node.js</li>
+              <li>MongoDB</li>
+              <li>Gemini API</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="hermes-title">
+          <div class="card-body">
+            <p class="eyebrow">
+              AI scam detection · HackUTA 2026
+            </p>
+
+            <h3 id="hermes-title">Hermes</h3>
+
+            <p>
+              I co-built Hermes at HackUTA 2026 to help people understand
+              potentially fraudulent messages. The web app uses Gemini
+              to analyze pasted text and uploaded screenshots, then
+              explains the warning signs in plain language.
+            </p>
+
+            <h4>What it does</h4>
+            <ul class="project-features">
+              <li>
+                Checks pasted messages and screenshots for potential scams.
+              </li>
+              <li>
+                Explains red flags such as impersonation, fake urgency,
+                and suspicious links.
+              </li>
+              <li>
+                Presents a plain-language verdict to help users
+                understand the analysis.
+              </li>
+            </ul>
+
+            <h4>My contribution</h4>
+            <p>
+              I helped build the web app and designed its plain-language
+              verdicts. I focused on how the app communicates the reasons
+              behind a warning so users can understand what made a
+              message suspicious.
+            </p>
+
+            <ul class="tags" aria-label="Hermes technologies">
+              <li>Python</li>
+              <li>Gemini API</li>
+              <li>MongoDB</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="brandbridge-title">
+          <div class="card-body">
+            <p class="eyebrow">
+              Android development · November 2026
+            </p>
+
+            <h3 id="brandbridge-title">BrandBridge</h3>
+
+            <p>
+              I developed an Android app that connects content creators
+              and brands through role-based profiles and swiping.
+              A ranking engine orders profiles using swipe history,
+              budget fit, and ratings, while matched users can communicate
+              through real-time messaging.
+            </p>
+
+            <h4>What it does</h4>
+            <ul class="project-features">
+              <li>
+                Provides role-based profiles for creators and brands.
+              </li>
+              <li>
+                Ranks profiles by swipe history, budget fit, and ratings.
+              </li>
+              <li>
+                Supports real-time messaging between matched users
+                through Cloud Firestore.
+              </li>
+            </ul>
+
+            <h4>My contribution</h4>
+            <p>
+              I developed the Android application using Java and XML in
+              Android Studio. I implemented the profile ranking engine
+              and added messaging with Cloud Firestore, connecting
+              discovery and conversation within the same application.
+            </p>
+
+            <ul class="tags" aria-label="BrandBridge technologies">
+              <li>Java</li>
+              <li>XML</li>
+              <li>Android Studio</li>
+              <li>Firebase</li>
+              <li>Cloud Firestore</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="mavtutor-title">
+          <div class="card-body">
+            <p class="eyebrow">
+              Tutoring &amp; scheduling · Fall 2025
+            </p>
+
+            <h3 id="mavtutor-title">MavTutor</h3>
+
+            <p>
+              I developed a menu-driven Java application for managing
+              courses, students, tutors, and tutoring sessions. The app
+              combines scheduling with ratings, reviews, and replies,
+              and supports saving and loading session information
+              from files.
+            </p>
+
+            <h4>What it does</h4>
+            <ul class="project-features">
+              <li>
+                Creates courses, students, and tutors and schedules
+                tutoring sessions.
+              </li>
+              <li>Supports ratings, reviews, and replies.</li>
+              <li>Saves and loads session data using files.</li>
+            </ul>
+
+            <h4>My contribution</h4>
+            <p>
+              I developed the menu-driven application and implemented
+              its scheduling and feedback features using object-oriented
+              principles. I also added file save and load support so
+              session information can be stored and retrieved.
+            </p>
+
+            <ul class="tags" aria-label="MavTutor technologies">
+              <li>Java</li>
+              <li>Object-oriented programming</li>
+              <li>File handling</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section
+      class="wrap section about"
+      id="about"
+      aria-labelledby="about-title"
+    >
+      <div>
+        <h2 id="about-title">A little about me.</h2>
+
+        <p>
+          I’m pursuing a Bachelor of Science in Computer Science at
+          The University of Texas at Arlington. I’m interested in
+          application development, AI-powered tools, and performance
+          benchmarking.
+        </p>
+
+        <p>
+          Through projects like Travel-App, Hermes, BrandBridge, and
+          MavTutor, I’ve built tools for travel planning, scam detection,
+          creator–brand connections, and tutoring.
+        </p>
+      </div>
+
+      <div class="education">
+        <h3>Education</h3>
+
+        <div class="education-entry">
+          <h4>The University of Texas at Arlington</h4>
+          <p>Bachelor of Science in Computer Science</p>
+          <p class="graduation">
+            <strong>Expected graduation · May 2028</strong>
+          </p>
+          <p>CGPA · 3.852</p>
+        </div>
+
+        <div class="education-entry">
+          <h4>St. Mary’s High School</h4>
+          <p>High School Diploma · 2023</p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="wrap section"
+      id="skills"
+      aria-labelledby="skills-title"
+    >
+      <h2 id="skills-title">Technical skills.</h2>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="tags">
+            <li>Python</li>
+            <li>Java</li>
+            <li>C++</li>
+            <li>SQL</li>
+            <li>JavaScript</li>
+            <li>HTML/CSS</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Frameworks &amp; APIs</h3>
+          <ul class="tags">
+            <li>FastAPI</li>
+            <li>Node.js</li>
+            <li>REST APIs</li>
+            <li>Gemini API</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Databases</h3>
+          <ul class="tags">
+            <li>PostgreSQL</li>
+            <li>MongoDB</li>
+            <li>MySQL</li>
+            <li>Cloud Firestore</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Tools &amp; platforms</h3>
+          <ul class="tags">
+            <li>Docker</li>
+            <li>Linux</li>
+            <li>OpenLambda</li>
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>Android Studio</li>
+            <li>Firebase</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Development</h3>
+          <ul class="tags">
+            <li>Android development</li>
+            <li>Performance benchmarking</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="contact">
+      <div class="contact">
+        <h2>Let’s connect.</h2>
+        <p>
+          Have a question about my projects? I’d love to hear from you.
+        </p>
+
+        <div class="contact-emails">
+          <a href="mailto:mss9963@mavs.uta.edu">
+            <span>School email</span>
+            <strong>mss9963@mavs.uta.edu</strong>
+          </a>
+
+          <a href="mailto:matinashrestha2001@gmail.com">
+            <span>Personal email</span>
+            <strong>matinashrestha2001@gmail.com</strong>
+          </a>
+        </div>
+
+        <div class="social-links">
+          <a
+            href="https://github.com/matinashresthaaa"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/matina-shree-shrestha"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Matina Shree Shrestha</span>
+    <a href="#main">Back to top</a>
+  </footer>
+</body>
+</html>
